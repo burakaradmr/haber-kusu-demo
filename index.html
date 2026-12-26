@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Koyu görünüm seçildiyse beyaz ekran yanıp sönmesin.
+      try { if (localStorage.getItem("gorunum") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+    </script>
+    <meta name="apple-mobile-web-app-title" content="Haber Kuşu" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>// Sunucu kodu tarayıcıda çalışırken aradığı ortam.
+(() => {
+  const text = (bytes) => ({ toString: () => new TextDecoder().decode(bytes) });
+  window.process = { env: {}, cwd: () => "/" };
+  window.Buffer = { from: (s, enc) => text(enc === "latin1" ? Uint8Array.from(s, (c) => c.charCodeAt(0)) : new TextEncoder().encode(s)) };
+})();
+</script>
+    <title>Haber Kuşu</title>
+    <script type="module" crossorigin src="./assets/index-BmkZ9FJ2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-KjPKJ98m.css">
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+  </body>
+</html>
